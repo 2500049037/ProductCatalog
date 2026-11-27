@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            <div>
+                <h2>Catalog<span>Pro</span></h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav>
+            <a class="nav-item active" href="#">
+                <span>▦</span> Dashboard
+            </a>
+            <a class="nav-item" href="#products">
+                <span>📦</span> Products
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Store Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage and monitor your product inventory</p>
+            </div>
+
+            <button class="primary-btn" id="openModal">
+                + Add Product
+            </button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">📦</div>
+                <div>
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🏷️</div>
+                <div>
+                    <p>Categories</p>
+                    <h2 id="totalCategories">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">💰</div>
+                <div>
+                    <p>Total Inventory Value</p>
+                    <h2 id="inventoryValue">₹0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <div>
+                    <p>Low Stock Products</p>
+                    <h2 id="lowStock">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="section-header">
+                <div>
+                    <h2>Product Inventory</h2>
+                    <p>View and manage your products</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search products..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>CATEGORY</th>
+                            <th>BRAND</th>
+                            <th>PRICE</th>
+                            <th>STOCK</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable">
+                    </tbody>
+                </table>
+
+                <div id="emptyState">
+                    <div class="empty-icon">📦</div>
+                    <h3>No products found</h3>
+                    <p>Add your first product to get started.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Add Product Modal -->
+
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2>Add New Product</h2>
+                <p>Enter the product details below</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+
+        <form id="productForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input name="productName" required placeholder="Enter product name">
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input name="category" required placeholder="Enter category">
+                </div>
+
+                <div class="form-group">
+                    <label>Brand *</label>
+                    <input name="brand" required placeholder="Enter brand">
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹) *</label>
+                    <input name="price" type="number" min="0" step="0.01" required placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity *</label>
+                    <input name="stockQuantity" type="number" min="0" required placeholder="0">
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Enter product description"></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Add Product
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
